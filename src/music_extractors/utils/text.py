@@ -261,13 +261,13 @@ def parse_spotify_genres(val: Any) -> list[str]:
             parsed = json.loads(val_clean)
             if isinstance(parsed, list):
                 return [str(g).strip().lower() for g in parsed if str(g).strip()]
-        except Exception:
+        except (json.JSONDecodeError, ValueError):
             pass
         try:
             parsed = ast.literal_eval(val_clean)
             if isinstance(parsed, list):
                 return [str(g).strip().lower() for g in parsed if str(g).strip()]
-        except Exception:
+        except (ValueError, SyntaxError):
             pass
         items = [g.strip().lower() for g in val_clean.replace(";", ",").split(",")]
         return [g for g in items if g]

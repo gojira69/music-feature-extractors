@@ -5,8 +5,9 @@ from __future__ import annotations
 import html
 import re
 import time
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import pandas as pd
 from tqdm import tqdm
@@ -169,7 +170,7 @@ class SyncedLyricsExtractor:
                 plain = strip_lrc_timestamps(lrc)
                 if plain:
                     return "ok", plain, q, ""
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 last_error = f"{type(exc).__name__}: {exc}"
             if self.sleep_sec > 0:
                 time.sleep(self.sleep_sec)

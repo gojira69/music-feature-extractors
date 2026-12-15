@@ -7,11 +7,11 @@ import pandas as pd
 
 from music_extractors.audio.essentia_extractor import (
     DEFAULT_STAGE_SPECS,
+    VA_MODELS,
     EssentiaConfig,
     EssentiaExtractorPipeline,
     ModelArtifact,
     SingleStageExtractor,
-    VA_MODELS,
     compute_va_pairwise_correlations,
     ensure_model_artifact,
     stage_fieldnames,

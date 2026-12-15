@@ -22,10 +22,11 @@ import subprocess
 import sys
 import time
 import urllib.request
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from itertools import combinations
 from pathlib import Path
-from typing import Any, Literal, Sequence
+from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
@@ -586,7 +587,7 @@ class EssentiaExtractorPipeline:
                     raise FileNotFoundError(f"Audio file not found: {audio_path}")
                 feats = extractor.extract(audio_path)
                 out_row = {**base_row, "extraction_status": "ok", "error_message": "", **feats}
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 out_row = {**base_row, "extraction_status": "error", "error_message": str(exc)}
 
             sys.stdout.write(json.dumps(out_row, ensure_ascii=False) + "\n")

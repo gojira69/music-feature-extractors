@@ -1,7 +1,8 @@
 """Unit tests for text normalization, YouTube parsing, LRC stripping, and lyrics extraction."""
 
-from pathlib import Path
 import json
+from pathlib import Path
+
 import pandas as pd
 
 from music_extractors.lyrics.syncedlyrics_extractor import (

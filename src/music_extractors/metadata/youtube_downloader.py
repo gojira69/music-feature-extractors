@@ -93,17 +93,16 @@ def validate_youtube_url(
         if hostname not in allowed_domains:
             return False, f"Not an accepted YouTube domain: {hostname}"
 
-        if hostname.endswith("youtu.be"):
-            if not parsed.path.strip("/"):
-                return False, "Missing video ID"
-        elif hostname.endswith(("youtube.com", "youtube-nocookie.com")):
-            if parsed.path != "/watch" and not re.match(
-                r"^/(shorts|embed|live)/[^/]+", parsed.path
-            ):
-                return False, "Unsupported YouTube URL format"
+        if hostname.endswith("youtu.be") and not parsed.path.strip("/"):
+            return False, "Missing video ID"
+        if hostname.endswith(("youtube.com", "youtube-nocookie.com")) and (
+            parsed.path != "/watch"
+            and not re.match(r"^/(shorts|embed|live)/[^/]+", parsed.path)
+        ):
+            return False, "Unsupported YouTube URL format"
 
         return True, ""
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return False, str(exc)
 
 
@@ -185,7 +184,7 @@ class YouTubeDownloader:
                     if not info:
                         raise RuntimeError("No metadata returned")
                     return ydl.sanitize_info(info)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 last_err = exc
                 self.logger.warning(
                     "Metadata attempt %d/%d failed for %s: %s",
@@ -356,7 +355,7 @@ class YouTubeDownloader:
                 status["records"][key] = record
                 self._save_status(status)
                 return record
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 record["error"] = str(exc)
                 if source_path and source_path.exists():
                     source_path.unlink(missing_ok=True)

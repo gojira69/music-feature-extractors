@@ -151,7 +151,7 @@ def build_informed_metadata(
         lyrics = extract_lyrics_from_description(description)
 
         raw_subs = ym.get("subtitles") or {}
-        subtitle_langs = sorted(k for k in raw_subs.keys() if not k.startswith("live_chat"))
+        subtitle_langs = sorted(k for k in raw_subs if not k.startswith("live_chat"))
         tags = [str(t).strip() for t in (ym.get("tags") or []) if str(t).strip()]
         categories = [str(c).strip() for c in (ym.get("categories") or []) if str(c).strip()]
 

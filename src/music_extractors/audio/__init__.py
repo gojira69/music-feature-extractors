@@ -20,17 +20,17 @@ from music_extractors.audio.essentia_extractor import (
 )
 
 __all__ = [
-    "BackboneSpec",
     "DEFAULT_STAGE_SPECS",
     "ESSENTIA_MODELS_BASE_URL",
+    "STAGES",
+    "VA_MODELS",
+    "BackboneSpec",
     "EssentiaConfig",
     "EssentiaExtractorPipeline",
     "HeadSpec",
     "ModelArtifact",
-    "STAGES",
     "SingleStageExtractor",
     "StageSpec",
-    "VA_MODELS",
     "compute_va_pairwise_correlations",
     "download_essentia_models",
     "ensure_model_artifact",
