@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-feature-extractors"
+version = "0.1.0"
+description = "Unified, resumable metadata, Essentia audio, and lyrics/NLI feature extraction pipelines for music research."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Music Research Extraction Team" }
+]
+keywords = ["mir", "music-information-retrieval", "audio-features", "essentia", "lyrics", "nli", "metadata"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "tqdm>=4.65",
+    "rapidfuzz>=3.0",
+]
+
+[project.optional-dependencies]
+youtube = [
+    "yt-dlp>=2024.1.0",
+]
+essentia = [
+    "essentia-tensorflow>=2.1b6",
+]
+lyrics = [
+    "syncedlyrics>=0.10",
+]
+nli = [
+    "torch>=2.1",
+    "transformers>=4.38",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+all = [
+    "music-feature-extractors[youtube,essentia,lyrics,nli]",
+]
+
+[project.urls]
+Homepage = "https://github.com/gojira69/music-feature-extractors"
+Repository = "https://github.com/gojira69/music-feature-extractors"
+Documentation = "https://github.com/gojira69/music-feature-extractors/blob/main/docs/pipelines.md"
+Issues = "https://github.com/gojira69/music-feature-extractors/issues"
+
+[project.scripts]
+music-extract = "music_extractors.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
