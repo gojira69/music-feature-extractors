@@ -2,8 +2,6 @@
 
 Unified, resumable, and modular Python package for extracting **metadata**, **Essentia audio features** (Valence/Arousal, genre, and mood & theme), and **lyrics / zero-shot NLI** features for music research.
 
-Consolidated and refactored from the extraction pipelines in `Music-Functions-Emotions`.
-
 ## Features
 
 - **Metadata & Acquisition (`music_extractors.metadata`)**
@@ -30,6 +28,7 @@ pip install -e ".[essentia]"
 ```
 
 System requirements for audio conversion/probing and YouTube downloading:
+
 - `ffmpeg` and `ffprobe` on `PATH`.
 
 ## Quickstart
